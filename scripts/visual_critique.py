@@ -166,9 +166,9 @@ def _render_via_pil(prs: Presentation, out_dir: Path, width: int = 1280, height:
 
             if shape.shape_type == MSO_SHAPE_TYPE.PICTURE:
                 try:
-                    pic = Image.open(io.BytesIO(shape.image.blob)).convert("RGB")
+                    pic = Image.open(io.BytesIO(shape.image.blob)).convert("RGBA")
                     pic = pic.resize((w, h), Image.Resampling.LANCZOS)
-                    canvas.paste(pic, (x0, y0))
+                    canvas.paste(pic, (x0, y0), pic)
                 except Exception:
                     draw.rectangle([x0, y0, x1, y1], fill=(200, 200, 200))
             elif shape.shape_type == MSO_SHAPE_TYPE.AUTO_SHAPE:

@@ -34,6 +34,7 @@ except ImportError:
 
 from audit_deck import audit_pptx
 from build_deck import RENDERERS, THEMES, build_presentation
+from svg_engine import render_svg_to_png
 from template_extractor import extract_theme_from_pptx
 from tufte_charts import render_chart
 from visual_critique import critique_deck
@@ -150,6 +151,28 @@ def extract_brand_theme(template_pptx_path: str) -> str:
         template_pptx_path: Path to an existing brand .pptx or .potx file.
     """
     return json.dumps(extract_theme_from_pptx(template_pptx_path), indent=2)
+
+
+@mcp.tool()
+def render_svg_visual(
+    svg_source: str,
+    output_path: str,
+    theme: str = "editorial_warm",
+    output_width: int = 1800,
+) -> str:
+    """Render a theme-aware SVG (file path or inline <svg> markup) to a 300-DPI transparent PNG.
+
+    Supports {{accent}}, {{ink}}, {{muted}}, {{bg}}, {{surface}}, and {{grid}} color tokens.
+
+    Args:
+        svg_source: File path to a .svg file OR raw inline '<svg ...>...</svg>' markup.
+        output_path: Destination PNG file path.
+        theme: Theme palette name ('editorial_warm', 'nordic_slate', 'forest_paper', 'midnight_cinema').
+        output_width: Output pixel width for high-DPI rendering (default 1800).
+    """
+    palette = THEMES.get(theme, THEMES["editorial_warm"])
+    png_path, _ = render_svg_to_png(svg_source, output_path, theme=palette, output_width=output_width)
+    return json.dumps({"png_path": str(Path(png_path).resolve()), "theme": theme}, indent=2)
 
 
 if __name__ == "__main__":

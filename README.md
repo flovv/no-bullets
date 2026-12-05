@@ -3,7 +3,7 @@
 **An Agent Skill & MCP Server for clutter-free, emotionally resonant PowerPoint (`.pptx`) decks.**
 
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg)](https://www.python.org/downloads/)
-[![MCP Compatible](https://img.shields.io/badge/MCP-7%20tools-1B6B50.svg)](https://modelcontextprotocol.io/)
+[![MCP Compatible](https://img.shields.io/badge/MCP-8%20tools-1B6B50.svg)](https://modelcontextprotocol.io/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-C84B31.svg)](LICENSE)
 
 ![Ogilvy Hero Cover — Editorial photography with tight-tracked serif display typography and inline accent highlight](assets/hero_cover.png)
@@ -24,6 +24,7 @@ Most AI slide generators still produce cluttered bullet walls and default Office
 | **Tufte Small Multiples** — Shared vertical scale, muted ghost context curves, single terracotta focus | ![Tufte Small Multiples slide](assets/small_multiples.png) |
 | **Tufte Horizontal Bars** — Zero baseline, direct bar-tip labels, zero chartjunk (`forest_paper` theme) | ![Tufte Horizontal Bar slide](assets/tufte_hbar.png) |
 | **Process Flow** — Clean numbered circles, hairline connector, accented focal step | ![Process Flow slide](assets/process_flow.png) |
+| **Visual Diagram (SVG)** — Theme-aware conceptual SVG embedded as native OOXML `asvg:svgBlip` + 300-DPI PNG fallback | ![Visual Diagram SVG slide](assets/visual_diagram.png) |
 | **Tufte Booktabs Table** — Zero vertical borders, zero zebra stripes, right-aligned numbers | ![Tufte Table slide](assets/tufte_table.png) |
 
 ---
@@ -46,9 +47,9 @@ python3 -m venv .venv && .venv/bin/pip install -e .
 ## 3 Ways to Use It
 
 ### 1. As an Agent Skill (Claude Code, Cursor, Antigravity)
-Point your agent's skill directory to this repository (it includes [`SKILL.md`](SKILL.md) plus bundled design references and scripts). Your agent automatically applies the 5-act emotional storytelling arc, Ogilvy headline hygiene, Tufte charts, and post-build visual critique.
+Point your agent's skill directory to this repository (it includes [`SKILL.md`](SKILL.md) plus bundled design references and scripts). Your agent automatically applies the 5-act emotional storytelling arc, Ogilvy headline hygiene, Tufte charts, theme-aware SVGs, and post-build visual critique.
 
-### 2. As an MCP Server (7 Tools)
+### 2. As an MCP Server (8 Tools)
 Add this portable entry to your MCP client config (Claude Desktop, Cursor, Antigravity, etc.):
 
 ```json
@@ -70,12 +71,13 @@ Add this portable entry to your MCP client config (Claude Desktop, Cursor, Antig
 
 | MCP Tool | Purpose |
 |---|---|
-| `create_visual_deck` | Build a 16:9 `.pptx` from JSON (13 archetypes, 4 editorial themes, `template_path`, `editable: true` native charts) |
+| `create_visual_deck` | Build a 16:9 `.pptx` from JSON (14 archetypes, 4 editorial themes, `template_path`, inline/file SVG, `editable: true` native charts) |
 | `render_tufte_chart` | Render a standalone 300-DPI Tufte chart PNG (`line`, `hbar`, `slopegraph`, `small_multiples`, `sparkline`) |
+| `render_svg_visual` | Render a theme-aware SVG (inline or file) using `{{accent}}`/`{{ink}}` tokens to a 300-DPI transparent PNG |
 | `audit_pptx_deck` | Score any existing `.pptx` (`0–100`) for text walls, ALL-CAPS/period headlines, and banned pie/3D charts |
 | `critique_visual_slides` | Render slide previews and score whitespace, edge-density clutter, collisions, safe margins, and WCAG contrast |
 | `extract_brand_theme` | Extract a company's color palette and font pairing from any existing `.pptx` / `.potx` template |
-| `list_slide_archetypes` | Inspect all 13 archetypes, themes, and allowed/banned chart types |
+| `list_slide_archetypes` | Inspect all 14 archetypes, themes, and allowed/banned chart types |
 | `get_design_guidelines` | Retrieve Ogilvy, Tufte, Emotional Storytelling, or Scientific Evidence references |
 
 ### 3. Via CLI
@@ -111,12 +113,13 @@ visual-storytelling-pptx/
 │   └── scientific-evidence.md            # Cognitive science, neuroscience & arXiv research
 ├── scripts/
 │   ├── tufte_charts.py                   # 300-DPI Tufte chart engine
+│   ├── svg_engine.py                     # Theme-aware SVG rasterizer + native OOXML svgBlip embedder
 │   ├── template_extractor.py             # OOXML brand palette & font extractor
-│   ├── build_deck.py                     # 13-archetype PPTX builder + editable native charts
+│   ├── build_deck.py                     # 14-archetype PPTX builder + editable native charts
 │   ├── audit_deck.py                     # Automated Ogilvy + Tufte PPTX auditor
 │   └── visual_critique.py                # Slide renderer, WCAG contrast & aesthetic critic
 ├── mcp_server/
-│   └── server.py                         # MCP server exposing all 7 tools
+│   └── server.py                         # MCP server exposing all 8 tools
 └── examples/
     └── demo_story_spec.json              # Complete 9-slide emotional + data-driven demo deck
 ```

@@ -45,10 +45,11 @@ Before designing a deck, consult the bundled references when needed:
 ## Workflow: Building a Visual Deck
 
 ### Step 1: Storyboard the Emotional Arc
-Draft the 5-act sequence using the 13 supported archetypes (`hero_cover`, `emotional_moment`, `big_stat`, `before_after`, `editorial_quote`, `tufte_chart` [with optional `editable: true` for native PowerPoint charts], `small_multiples`, `sparkline_metrics`, `split_story`, `process_flow`, `timeline`, `tufte_table`, `closing_cta`). Verify:
+Draft the 5-act sequence using the 14 supported archetypes (`hero_cover`, `emotional_moment`, `big_stat`, `before_after`, `editorial_quote`, `tufte_chart` [with optional `editable: true` for native PowerPoint charts], `small_multiples`, `sparkline_metrics`, `split_story` [accepts photo or inline/file SVG], `process_flow`, `timeline`, `tufte_table`, `visual_diagram` [theme-aware conceptual SVG + native `asvg:svgBlip`], `closing_cta`). Verify:
 - No two consecutive slides share the same `type`.
 - Every slide has a single, unmistakable emotional or analytical job.
 - Detailed speaker narration is placed in `speaker_notes`, not on the slide.
+- For small non-chart conceptual visuals (architecture diagrams, flywheels, funnels, icons), author clean SVGs using `{{accent}}`, `{{ink}}`, `{{muted}}`, `{{surface}}`, and `{{bg}}` tokens—`build_deck.py` embeds both a 300-DPI PNG fallback and native PowerPoint `asvg:svgBlip` vector.
 - To match an existing company brand, set `"template_path": "path/to/brand.pptx"` in the JSON spec (or run `scripts/template_extractor.py`).
 
 ### Step 2: Generate or Stage Hero Imagery (When Applicable)

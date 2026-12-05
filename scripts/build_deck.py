@@ -29,6 +29,7 @@ from pptx.enum.shapes import MSO_SHAPE
 from pptx.enum.text import PP_ALIGN, MSO_ANCHOR
 from pptx.util import Inches, Pt
 
+from svg_engine import add_svg_to_slide, is_svg_source
 from template_extractor import extract_theme_from_pptx
 from tufte_charts import render_chart, render_sparkline
 
@@ -767,8 +768,13 @@ def _render_split_story(prs, s: dict[str, Any], theme: dict[str, str], tmp_dir: 
     slide = prs.slides.add_slide(prs.slide_layouts[6])
     _set_bg(slide, theme["bg"])
 
+    svg_src = s.get("svg")
     img_path = s.get("image")
-    if img_path and os.path.exists(img_path):
+    if is_svg_source(svg_src) or is_svg_source(img_path):
+        src = svg_src if is_svg_source(svg_src) else img_path
+        _add_rect(slide, Inches(0.65), Inches(0.65), Inches(6.2), Inches(5.85), theme["surface"])
+        add_svg_to_slide(slide, src, Inches(0.95), Inches(0.95), Inches(5.6), Inches(5.25), theme, tmp_dir, target_px_width=1400)
+    elif img_path and os.path.exists(img_path):
         cropped = _prepare_cropped_image(img_path, 6.2, 5.85, tmp_dir)
         slide.shapes.add_picture(cropped, Inches(0.65), Inches(0.65), width=Inches(6.2), height=Inches(5.85))
     else:
@@ -1133,6 +1139,52 @@ def _render_tufte_table(prs, s: dict[str, Any], theme: dict[str, str], _tmp_dir:
     _add_notes(slide, s.get("speaker_notes"))
 
 
+def _render_visual_diagram(prs, s: dict[str, Any], theme: dict[str, str], tmp_dir: str) -> None:
+    """Editorial non-chart conceptual diagram slide powered by theme-aware SVG + native svgBlip."""
+    slide = prs.slides.add_slide(prs.slide_layouts[6])
+    dark = bool(s.get("dark", False))
+    _set_bg(slide, theme["bg_dark"] if dark else theme["bg"])
+    ink = theme["ink_light"] if dark else theme["ink"]
+    muted = theme["muted_light"] if dark else theme["muted"]
+
+    if s.get("kicker"):
+        _add_kicker(slide, Inches(0.85), Inches(0.45), Inches(10.5), s["kicker"], theme, on_dark=dark)
+    _add_text(
+        slide,
+        Inches(0.85),
+        Inches(0.82),
+        Inches(10.6),
+        Inches(0.95),
+        s.get("headline", ""),
+        theme["font_display"],
+        29,
+        ink,
+        bold=True,
+        line_spacing=1.08,
+        letter_spacing_pt=-0.25,
+        accent_hex=theme.get("kicker_on_dark", theme["accent"]) if dark else theme["accent"],
+    )
+
+    svg_src = s.get("svg") or s.get("image")
+    if svg_src and is_svg_source(svg_src):
+        add_svg_to_slide(
+            slide,
+            svg_src,
+            Inches(0.85),
+            Inches(1.88),
+            Inches(11.6),
+            Inches(4.55),
+            theme,
+            tmp_dir,
+            target_px_width=2000,
+        )
+
+    if s.get("caption"):
+        _add_text(slide, Inches(0.85), Inches(6.52), Inches(11.6), Inches(0.35), s["caption"], theme["font_body"], 13, muted, italic=True)
+    _add_source_footer(slide, s.get("source"), theme, dark=dark)
+    _add_notes(slide, s.get("speaker_notes"))
+
+
 RENDERERS = {
     "hero_cover": _render_hero_cover,
     "emotional_moment": _render_emotional_moment,
@@ -1146,6 +1198,7 @@ RENDERERS = {
     "process_flow": _render_process_flow,
     "timeline": _render_timeline,
     "tufte_table": _render_tufte_table,
+    "visual_diagram": _render_visual_diagram,
     "closing_cta": _render_closing_cta,
 }
 
