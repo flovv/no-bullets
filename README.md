@@ -3,7 +3,21 @@
 Build clutter-free, emotionally resonant PowerPoint (`.pptx`) decks combining:
 - **David Ogilvy's visual hierarchy** (visual first, headline anchored below, captioned imagery, sentence-case headlines without periods, max 3 elements per slide, quotes for recall).
 - **Edward Tufte's data visualization integrity** (maximum data-ink ratio, zero chartjunk, Lie Factor ≈ 1.0, direct endpoint labels instead of legends, grayscale-by-default with 1 intentional accent color, small multiples, slopegraphs, sparklines, hard ban on pie & 3D charts).
-- **Emotional storytelling architecture** (5-act narrative arc, alternating visual density & light/dark polarity, speaker notes for detailed talking points).
+- **Emotional storytelling architecture** (5-act narrative arc, alternating visual density & light/dark polarity, speaker notes for detailed talking points, and EvoPresent-inspired visual & WCAG contrast critique).
+
+![Ogilvy Hero Cover — Editorial photography with tight-tracked serif display typography and inline accent highlight](assets/hero_cover.png)
+
+---
+
+## Visual Showcase
+
+| Archetype | Preview |
+|---|---|
+| **Big Stat** — Split `128pt` bold serif figure + `50pt` light grotesque unit, wide-tracked kicker | ![Big Stat slide](assets/big_stat.png) |
+| **Tufte Small Multiples** — Shared vertical scale, muted ghost context curves, single terracotta focus | ![Tufte Small Multiples slide](assets/small_multiples.png) |
+| **Tufte Horizontal Bars** — Zero baseline, direct bar-tip labels, zero chartjunk (`forest_paper` theme) | ![Tufte Horizontal Bar slide](assets/tufte_hbar.png) |
+| **Process Flow** — Clean numbered circles, hairline connector, accented focal step | ![Process Flow slide](assets/process_flow.png) |
+| **Tufte Booktabs Table** — Zero vertical borders, zero zebra stripes, right-aligned numbers | ![Tufte Table slide](assets/tufte_table.png) |
 
 ---
 
