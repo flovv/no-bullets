@@ -23,6 +23,8 @@ Most AI slide generators still produce cluttered bullet walls and default Office
 | **Big Stat** — Split `128pt` bold serif figure + `50pt` light grotesque unit, wide-tracked kicker | ![Big Stat slide](assets/big_stat.png) |
 | **Tufte Small Multiples** — Shared vertical scale, muted ghost context curves, single terracotta focus | ![Tufte Small Multiples slide](assets/small_multiples.png) |
 | **Tufte Horizontal Bars** — Zero baseline, direct bar-tip labels, zero chartjunk (`forest_paper` theme) | ![Tufte Horizontal Bar slide](assets/tufte_hbar.png) |
+| **Tufte Dumbbell Gap Chart** — Hollow→solid dots, inline direct key, right-aligned delta column | ![Tufte Dumbbell slide](assets/tufte_dumbbell.png) |
+| **Tufte Waterfall Bridge** — Floating driver bars, whisper-thin bridge connectors, direct step labels | ![Tufte Waterfall slide](assets/tufte_waterfall.png) |
 | **Process Flow** — Clean numbered circles, hairline connector, accented focal step | ![Process Flow slide](assets/process_flow.png) |
 | **Visual Diagram (SVG)** — Theme-aware conceptual SVG embedded as native OOXML `asvg:svgBlip` + 300-DPI PNG fallback | ![Visual Diagram SVG slide](assets/visual_diagram.png) |
 | **Tufte Booktabs Table** — Zero vertical borders, zero zebra stripes, right-aligned numbers | ![Tufte Table slide](assets/tufte_table.png) |
@@ -72,7 +74,7 @@ Add this portable entry to your MCP client config (Claude Desktop, Cursor, Antig
 | MCP Tool | Purpose |
 |---|---|
 | `create_visual_deck` | Build a 16:9 `.pptx` from JSON (14 archetypes, 4 editorial themes, `template_path`, inline/file SVG, `editable: true` native charts) |
-| `render_tufte_chart` | Render a standalone 300-DPI Tufte chart PNG (`line`, `hbar`, `slopegraph`, `small_multiples`, `sparkline`) |
+| `render_tufte_chart` | Render a standalone 300-DPI Tufte chart PNG (`line`, `hbar`, `slopegraph`, `small_multiples`, `sparkline`, `scatter`, `dumbbell`, `waterfall`, `bullet`) |
 | `render_svg_visual` | Render a theme-aware SVG (inline or file) using `{{accent}}`/`{{ink}}` tokens to a 300-DPI transparent PNG |
 | `audit_pptx_deck` | Score any existing `.pptx` (`0–100`) for text walls, ALL-CAPS/period headlines, and banned pie/3D charts |
 | `critique_visual_slides` | Render slide previews and score whitespace, edge-density clutter, collisions, safe margins, and WCAG contrast |

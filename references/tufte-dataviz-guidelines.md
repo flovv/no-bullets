@@ -52,6 +52,10 @@ Tufte identified three enemies of visual clarity:
 | **Slopegraph** | Before vs. After across 3–8 items | Instantly shows both rank changes and magnitude shifts in two columns—pure data, zero axes. |
 | **Small Multiples** | Comparing 4–9 segments over the same time/scale | Identical axes and scale across a clean grid let the audience spot outliers and patterns in 2 seconds without spaghetti lines. |
 | **Sparklines** | Compact KPI tables or metric strips | Word-sized, axis-free trend lines inline with headline numbers—high information density without visual noise. |
+| **Range-Frame Scatterplot** (`scatter`) | Correlation, trade-offs, or outliers across 2 variables | Axes trimmed strictly to `[min, max]` encode range directly into the frame; direct labels call out key outliers. |
+| **Dumbbell / Gap Chart** (`dumbbell`) | Before vs. After or Target vs. Actual across 5–10 items | Higher data-ink ratio than grouped bars—two clean dots + hairline + direct delta column. |
+| **Waterfall / Bridge** (`waterfall`) | Explaining how A became B (revenue/cost/margin bridge) | Floating bars + whisper-thin connectors show drivers cleanly without cluttered stacked bars. |
+| **Bullet Graph** (`bullet`) | Actual vs. Target across performance bands | Stephen Few's Tufte-aligned replacement for gauges and speedometers. |
 
 ---
 

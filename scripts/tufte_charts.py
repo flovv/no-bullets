@@ -460,6 +460,374 @@ def render_sparkline(
     return out_path
 
 
+def render_scatter_chart(
+    spec: dict[str, Any],
+    out_path: str | Path,
+    palette: dict[str, str] | None = None,
+    figsize: tuple[float, float] = (10.5, 4.6),
+    dpi: int = 300,
+) -> str:
+    """Render a Tufte range-frame scatterplot (axes bounded strictly to [min, max])."""
+    pal = {**DEFAULT_PALETTE, **(palette or {})}
+    _configure_style(pal)
+
+    points = spec["points"]
+    xs = np.array([float(p["x"]) for p in points], dtype=float)
+    ys = np.array([float(p["y"]) for p in points], dtype=float)
+    x_min, x_max = float(xs.min()), float(xs.max())
+    y_min, y_max = float(ys.min()), float(ys.max())
+    x_span = max(x_max - x_min, 1e-6)
+    y_span = max(y_max - y_min, 1e-6)
+
+    fig, ax = plt.subplots(figsize=figsize, dpi=dpi)
+    fig.patch.set_facecolor(pal["bg"])
+    ax.set_facecolor(pal["bg"])
+
+    # Tufte Range-Frame: spines exist ONLY over the actual data [min, max] range
+    for spine in ("top", "right"):
+        ax.spines[spine].set_visible(False)
+    ax.spines["bottom"].set_bounds(x_min, x_max)
+    ax.spines["left"].set_bounds(y_min, y_max)
+    ax.spines["bottom"].set_color(pal["muted"])
+    ax.spines["left"].set_color(pal["muted"])
+    ax.spines["bottom"].set_linewidth(0.8)
+    ax.spines["left"].set_linewidth(0.8)
+
+    # Optional quadrant / median reference lines
+    if spec.get("x_ref") is not None:
+        xr = float(spec["x_ref"])
+        ax.axvline(xr, color=pal["grid"], lw=1.0, ls="--", zorder=1)
+        if spec.get("x_ref_label"):
+            ax.text(xr, y_max + y_span * 0.06, spec["x_ref_label"], fontsize=8.5, color=pal["muted"], ha="center")
+    if spec.get("y_ref") is not None:
+        yr = float(spec["y_ref"])
+        ax.axhline(yr, color=pal["grid"], lw=1.0, ls="--", zorder=1)
+        if spec.get("y_ref_label"):
+            ax.text(x_max + x_span * 0.03, yr, spec["y_ref_label"], fontsize=8.5, color=pal["muted"], va="center", ha="left")
+
+    # Plot context points first, hero points on top
+    ordered = sorted(points, key=lambda p: bool(p.get("highlight", False)))
+    for p in ordered:
+        is_hero = bool(p.get("highlight", False))
+        px, py = float(p["x"]), float(p["y"])
+        color = pal["accent"] if is_hero else pal["context"]
+        size = 95 if is_hero else 48
+        ax.scatter([px], [py], color=color, s=size, edgecolor=pal["bg"], linewidth=1.2, zorder=4 if is_hero else 2)
+        if p.get("label") and (is_hero or p.get("show_label", False)):
+            dx = float(p.get("dx", x_span * 0.02))
+            dy = float(p.get("dy", y_span * 0.03))
+            ax.text(
+                px + dx,
+                py + dy,
+                p["label"],
+                fontsize=10.5 if is_hero else 8.8,
+                fontweight="bold" if is_hero else "normal",
+                color=pal["accent"] if is_hero else pal["muted"],
+                va="bottom",
+                ha="left",
+                zorder=5,
+            )
+
+    ax.set_xlim(x_min - x_span * 0.08, x_max + x_span * 0.16)
+    ax.set_ylim(y_min - y_span * 0.10, y_max + y_span * 0.16)
+    ax.set_xticks([x_min, x_max])
+    ax.set_yticks([y_min, y_max])
+    x_fmt = spec.get("x_format", "{:.0f}")
+    y_fmt = spec.get("y_format", "{:.0f}")
+    ax.set_xticklabels([_fmt_value(x_min, x_fmt), _fmt_value(x_max, x_fmt)], fontsize=9.5)
+    ax.set_yticklabels([_fmt_value(y_min, y_fmt), _fmt_value(y_max, y_fmt)], fontsize=9.5)
+    ax.tick_params(length=4, width=0.7, color=pal["muted"])
+
+    if spec.get("x_label"):
+        ax.set_xlabel(spec["x_label"], fontsize=10, color=pal["muted"], labelpad=6)
+    if spec.get("y_label"):
+        ax.text(0, 1.04, spec["y_label"], transform=ax.transAxes, fontsize=9.5, color=pal["muted"], ha="left")
+
+    plt.tight_layout(pad=0.6)
+    out_path = str(out_path)
+    os.makedirs(os.path.dirname(out_path) or ".", exist_ok=True)
+    fig.savefig(out_path, dpi=dpi, facecolor=pal["bg"])
+    plt.close(fig)
+    return out_path
+
+
+def render_dumbbell_chart(
+    spec: dict[str, Any],
+    out_path: str | Path,
+    palette: dict[str, str] | None = None,
+    figsize: tuple[float, float] = (10.5, 4.6),
+    dpi: int = 300,
+) -> str:
+    """Render a Tufte dot-range / dumbbell gap chart comparing two states across categories."""
+    pal = {**DEFAULT_PALETTE, **(palette or {})}
+    _configure_style(pal)
+
+    items = list(spec["items"])
+    if spec.get("sort", True):
+        items.sort(key=lambda d: abs(float(d["end"]) - float(d["start"])))
+
+    start_name = spec.get("start_label", "Before")
+    end_name = spec.get("end_label", "After")
+    val_fmt = spec.get("value_format", "{:.0f}")
+
+    fig, ax = plt.subplots(figsize=figsize, dpi=dpi)
+    fig.patch.set_facecolor(pal["bg"])
+    ax.set_facecolor(pal["bg"])
+
+    all_vals = [float(d["start"]) for d in items] + [float(d["end"]) for d in items]
+    x_min, x_max = min(all_vals), max(all_vals)
+    x_span = max(x_max - x_min, 1e-6)
+    y_pos = np.arange(len(items))
+
+    for spine in ("top", "right", "bottom", "left"):
+        ax.spines[spine].set_visible(False)
+    ax.set_xticks([])
+    ax.set_yticks(y_pos)
+    ax.set_yticklabels([d["label"] for d in items], fontsize=11)
+    ax.tick_params(axis="y", length=0, pad=10)
+
+    for tick_label, d in zip(ax.get_yticklabels(), items):
+        is_hero = bool(d.get("highlight", False))
+        tick_label.set_color(pal["ink"] if is_hero else pal["muted"])
+        tick_label.set_fontweight("bold" if is_hero else "normal")
+
+    for y, d in zip(y_pos, items):
+        sv, ev = float(d["start"]), float(d["end"])
+        is_hero = bool(d.get("highlight", False))
+        line_col = pal["accent"] if is_hero else pal["context"]
+        end_col = pal["accent"] if is_hero else pal["ink"]
+
+        ax.plot([sv, ev], [y, y], color=line_col, lw=2.8 if is_hero else 1.8, zorder=2)
+        ax.scatter([sv], [y], color=pal["bg"], edgecolor=pal["muted"], linewidth=1.8, s=75, zorder=3)
+        ax.scatter([ev], [y], color=end_col, s=95 if is_hero else 75, zorder=4)
+
+        # Direct value labels on outer sides of dots
+        left_v, right_v = (sv, ev) if sv <= ev else (ev, sv)
+        left_is_end = (ev < sv)
+        ax.text(
+            left_v - x_span * 0.03,
+            y,
+            _fmt_value(left_v, val_fmt),
+            va="center",
+            ha="right",
+            fontsize=9.5,
+            fontweight="bold" if (left_is_end and is_hero) else "normal",
+            color=end_col if left_is_end else pal["muted"],
+        )
+        ax.text(
+            right_v + x_span * 0.03,
+            y,
+            _fmt_value(right_v, val_fmt),
+            va="center",
+            ha="left",
+            fontsize=9.5,
+            fontweight="bold" if ((not left_is_end) and is_hero) else "normal",
+            color=end_col if (not left_is_end) else pal["muted"],
+        )
+
+        # Right-aligned delta column
+        if d.get("delta"):
+            ax.text(
+                x_max + x_span * 0.22,
+                y,
+                str(d["delta"]),
+                va="center",
+                ha="right",
+                fontsize=10.5,
+                fontweight="bold" if is_hero else "normal",
+                color=pal["accent"] if is_hero else pal["muted"],
+            )
+
+    # Inline top direct-key cue above the top row (no legend box!)
+    top_d = items[-1]
+    top_y = len(items) - 1 + 0.45
+    ax.text(float(top_d["start"]), top_y, start_name, ha="center", va="bottom", fontsize=9.5, color=pal["muted"], fontweight="bold")
+    ax.text(float(top_d["end"]), top_y, end_name, ha="center", va="bottom", fontsize=9.5, color=pal["accent"] if top_d.get("highlight") else pal["ink"], fontweight="bold")
+
+    ax.set_xlim(x_min - x_span * 0.16, x_max + x_span * 0.28)
+    ax.set_ylim(-0.6, len(items) - 0.15)
+
+    plt.tight_layout(pad=0.6)
+    out_path = str(out_path)
+    os.makedirs(os.path.dirname(out_path) or ".", exist_ok=True)
+    fig.savefig(out_path, dpi=dpi, facecolor=pal["bg"])
+    plt.close(fig)
+    return out_path
+
+
+def render_waterfall_chart(
+    spec: dict[str, Any],
+    out_path: str | Path,
+    palette: dict[str, str] | None = None,
+    figsize: tuple[float, float] = (10.5, 4.6),
+    dpi: int = 300,
+) -> str:
+    """Render a Tufte bridge / waterfall chart with floating bars and hairline connectors."""
+    pal = {**DEFAULT_PALETTE, **(palette or {})}
+    _configure_style(pal)
+
+    steps = spec["steps"]
+    val_fmt = spec.get("value_format", "{:+.0f}")
+    total_fmt = spec.get("total_format", "{:.0f}")
+    y_unit = spec.get("y_unit", "")
+
+    fig, ax = plt.subplots(figsize=figsize, dpi=dpi)
+    fig.patch.set_facecolor(pal["bg"])
+    ax.set_facecolor(pal["bg"])
+
+    for spine in ("top", "right", "left"):
+        ax.spines[spine].set_visible(False)
+    ax.spines["bottom"].set_color(pal["context"])
+    ax.spines["bottom"].set_linewidth(0.8)
+    ax.set_yticks([])
+
+    x_idx = np.arange(len(steps))
+    running = 0.0
+    tops: list[float] = []
+    bottoms: list[float] = []
+    heights: list[float] = []
+    colors: list[str] = []
+    labels_txt: list[str] = []
+    end_levels: list[float] = []
+
+    for st in steps:
+        val = float(st["value"])
+        kind = st.get("type", "delta")
+        is_hero = bool(st.get("highlight", False))
+        if kind == "total":
+            b, h = 0.0, val
+            running = val
+            col = pal["ink"]
+            ltxt = _fmt_value(val, total_fmt)
+        else:
+            b = running if val >= 0 else running + val
+            h = abs(val)
+            running += val
+            col = pal["accent"] if (is_hero or val > 0) else pal["context"]
+            ltxt = _fmt_value(val, val_fmt)
+        bottoms.append(b)
+        heights.append(h)
+        tops.append(b + h)
+        colors.append(col)
+        labels_txt.append(ltxt)
+        end_levels.append(running)
+
+    bar_w = 0.56
+    ax.bar(x_idx, heights, bottom=bottoms, width=bar_w, color=colors, edgecolor="none", zorder=3)
+
+    # Whisper-thin horizontal connector hairlines between steps
+    for i in range(len(steps) - 1):
+        lvl = end_levels[i]
+        ax.plot([x_idx[i] + bar_w / 2, x_idx[i + 1] - bar_w / 2], [lvl, lvl], color=pal["context"], lw=0.8, ls="--", zorder=2)
+
+    y_max = max(tops + [1.0])
+    y_min = min(bottoms + [0.0])
+    y_span = max(y_max - y_min, 1e-6)
+
+    for i, (st, top_v, ltxt, col) in enumerate(zip(steps, tops, labels_txt, colors)):
+        is_bold = st.get("type") == "total" or bool(st.get("highlight", False))
+        ax.text(
+            x_idx[i],
+            top_v + y_span * 0.03,
+            ltxt,
+            ha="center",
+            va="bottom",
+            fontsize=11 if is_bold else 10,
+            fontweight="bold" if is_bold else "normal",
+            color=col if col != pal["context"] else pal["muted"],
+        )
+
+    ax.set_xticks(x_idx)
+    ax.set_xticklabels([st["label"] for st in steps], fontsize=10, color=pal["ink"])
+    ax.tick_params(axis="x", length=0, pad=8)
+    ax.set_ylim(min(0.0, y_min - y_span * 0.08), y_max + y_span * 0.18)
+
+    if y_unit:
+        ax.text(0, 1.03, y_unit, transform=ax.transAxes, fontsize=9.5, color=pal["muted"], ha="left")
+
+    plt.tight_layout(pad=0.6)
+    out_path = str(out_path)
+    os.makedirs(os.path.dirname(out_path) or ".", exist_ok=True)
+    fig.savefig(out_path, dpi=dpi, facecolor=pal["bg"])
+    plt.close(fig)
+    return out_path
+
+
+def render_bullet_chart(
+    spec: dict[str, Any],
+    out_path: str | Path,
+    palette: dict[str, str] | None = None,
+    figsize: tuple[float, float] = (10.5, 4.6),
+    dpi: int = 300,
+) -> str:
+    """Render a Stephen Few / Tufte bullet graph comparing Actual vs. Target across bands."""
+    pal = {**DEFAULT_PALETTE, **(palette or {})}
+    _configure_style(pal)
+
+    items = list(reversed(spec["items"]))  # top-down order
+    val_fmt = spec.get("value_format", "{:.0f}")
+
+    fig, ax = plt.subplots(figsize=figsize, dpi=dpi)
+    fig.patch.set_facecolor(pal["bg"])
+    ax.set_facecolor(pal["bg"])
+
+    y_pos = np.arange(len(items))
+    for spine in ("top", "right", "bottom", "left"):
+        ax.spines[spine].set_visible(False)
+    ax.set_xticks([])
+    ax.set_yticks(y_pos)
+    ax.set_yticklabels([d["label"] for d in items], fontsize=11)
+    ax.tick_params(axis="y", length=0, pad=12)
+
+    for tick_label, d in zip(ax.get_yticklabels(), items):
+        is_hero = bool(d.get("highlight", False))
+        tick_label.set_color(pal["ink"] if is_hero else pal["muted"])
+        tick_label.set_fontweight("bold" if is_hero else "normal")
+
+    # Normalize each KPI strip to [0, 1] using its max range so mixed-unit KPIs align cleanly
+    for y, d in zip(y_pos, items):
+        ranges = sorted(float(r) for r in d.get("ranges", [float(d["target"]) * 0.6, float(d["target"]) * 0.9, float(d["target"]) * 1.2]))
+        rmax = max(ranges[-1], float(d["actual"]), float(d["target"]), 1e-6)
+        is_hero = bool(d.get("highlight", False))
+
+        # 3 subtle qualitative background bands (outer to inner)
+        band_alphas = [0.22, 0.42, 0.65]
+        for r_val, alpha in zip(reversed(ranges), band_alphas):
+            ax.barh(y, r_val / rmax, height=0.52, color=pal["context"], alpha=alpha, edgecolor="none", zorder=1)
+
+        # Actual performance inner bar
+        actual_norm = float(d["actual"]) / rmax
+        ax.barh(y, actual_norm, height=0.22, color=pal["accent"] if is_hero else pal["ink"], edgecolor="none", zorder=3)
+
+        # Target marker vertical tick
+        target_norm = float(d["target"]) / rmax
+        ax.plot([target_norm, target_norm], [y - 0.24, y + 0.24], color=pal["ink"], lw=2.6, zorder=4)
+
+        # Direct actual / target readout on the right
+        fmt = d.get("format", val_fmt)
+        readout = f"{_fmt_value(float(d['actual']), fmt)}  (target {_fmt_value(float(d['target']), fmt)})"
+        ax.text(
+            1.04,
+            y,
+            readout,
+            va="center",
+            ha="left",
+            fontsize=10,
+            fontweight="bold" if is_hero else "normal",
+            color=pal["accent"] if is_hero else pal["muted"],
+        )
+
+    ax.set_xlim(0, 1.48)
+    ax.set_ylim(-0.6, len(items) - 0.35)
+
+    plt.tight_layout(pad=0.6)
+    out_path = str(out_path)
+    os.makedirs(os.path.dirname(out_path) or ".", exist_ok=True)
+    fig.savefig(out_path, dpi=dpi, facecolor=pal["bg"])
+    plt.close(fig)
+    return out_path
+
+
 def render_chart(
     chart_type: str,
     spec: dict[str, Any],
@@ -468,10 +836,10 @@ def render_chart(
 ) -> str:
     """Dispatch chart rendering by Tufte chart type."""
     ct = chart_type.lower().strip()
-    if ct in ("pie", "donut", "3d", "3d_bar", "3d_pie"):
+    if ct in ("pie", "donut", "3d", "3d_bar", "3d_pie", "radar", "spider", "gauge"):
         raise ValueError(
             f"Chart type '{ct}' is banned under Tufte guidelines (perceptual distortion / chartjunk). "
-            "Use 'hbar', 'line', 'slopegraph', 'small_multiples', or 'sparkline'."
+            "Use 'line', 'hbar', 'slopegraph', 'small_multiples', 'sparkline', 'scatter', 'dumbbell', 'waterfall', or 'bullet'."
         )
     if ct == "line":
         return render_line_chart(spec, out_path, palette=palette)
@@ -483,4 +851,15 @@ def render_chart(
         return render_small_multiples(spec, out_path, palette=palette)
     if ct == "sparkline":
         return render_sparkline(spec["values"], out_path, palette=palette, highlight=spec.get("highlight", True))
-    raise ValueError(f"Unsupported chart_type '{chart_type}'. Supported: line, hbar, slopegraph, small_multiples, sparkline.")
+    if ct == "scatter":
+        return render_scatter_chart(spec, out_path, palette=palette)
+    if ct == "dumbbell":
+        return render_dumbbell_chart(spec, out_path, palette=palette)
+    if ct == "waterfall":
+        return render_waterfall_chart(spec, out_path, palette=palette)
+    if ct == "bullet":
+        return render_bullet_chart(spec, out_path, palette=palette)
+    raise ValueError(
+        f"Unsupported chart_type '{chart_type}'. Supported: "
+        "line, hbar, slopegraph, small_multiples, sparkline, scatter, dumbbell, waterfall, bullet."
+    )

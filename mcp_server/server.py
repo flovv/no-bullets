@@ -73,8 +73,8 @@ def list_slide_archetypes() -> str:
     info = {
         "archetypes": list(RENDERERS.keys()),
         "themes": {name: {"bg": cfg["bg"], "bg_dark": cfg["bg_dark"], "accent": cfg["accent"]} for name, cfg in THEMES.items()},
-        "tufte_chart_types": ["line", "hbar", "slopegraph", "small_multiples", "sparkline"],
-        "banned_chart_types": ["pie", "donut", "3d", "3d_bar", "3d_pie"],
+        "tufte_chart_types": ["line", "hbar", "slopegraph", "small_multiples", "sparkline", "scatter", "dumbbell", "waterfall", "bullet"],
+        "banned_chart_types": ["pie", "donut", "3d", "3d_bar", "3d_pie", "radar", "spider", "gauge"],
     }
     return json.dumps(info, indent=2)
 
@@ -89,7 +89,7 @@ def render_tufte_chart(
     """Render a standalone 300-DPI Tufte-compliant chart PNG (zero chartjunk, direct labels).
 
     Args:
-        chart_type: 'line', 'hbar', 'slopegraph', 'small_multiples', or 'sparkline'.
+        chart_type: 'line', 'hbar', 'slopegraph', 'small_multiples', 'sparkline', 'scatter', 'dumbbell', 'waterfall', or 'bullet'.
         chart_spec: Data & annotation specification for the chart.
         output_path: Destination PNG file path.
         theme: Palette name ('editorial_warm', 'nordic_slate', 'forest_paper', 'midnight_cinema').
