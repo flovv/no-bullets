@@ -1,11 +1,18 @@
-# Visual Storytelling PPTX — Agent Skill & MCP Server
+# Visual Storytelling PPTX
 
-Build clutter-free, emotionally resonant PowerPoint (`.pptx`) decks combining:
-- **David Ogilvy's visual hierarchy** (visual first, headline anchored below, captioned imagery, sentence-case headlines without periods, max 3 elements per slide, quotes for recall).
-- **Edward Tufte's data visualization integrity** (maximum data-ink ratio, zero chartjunk, Lie Factor ≈ 1.0, direct endpoint labels instead of legends, grayscale-by-default with 1 intentional accent color, small multiples, slopegraphs, sparklines, hard ban on pie & 3D charts).
-- **Emotional storytelling architecture** (5-act narrative arc, alternating visual density & light/dark polarity, speaker notes for detailed talking points, and EvoPresent-inspired visual & WCAG contrast critique).
+**An Agent Skill & MCP Server for clutter-free, emotionally resonant PowerPoint (`.pptx`) decks.**
+
+[![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg)](https://www.python.org/downloads/)
+[![MCP Compatible](https://img.shields.io/badge/MCP-7%20tools-1B6B50.svg)](https://modelcontextprotocol.io/)
+[![License: MIT](https://img.shields.io/badge/license-MIT-C84B31.svg)](LICENSE)
 
 ![Ogilvy Hero Cover — Editorial photography with tight-tracked serif display typography and inline accent highlight](assets/hero_cover.png)
+
+Most AI slide generators still produce cluttered bullet walls and default Office charts. **Visual Storytelling PPTX** encodes editorial craft directly into the layout engine, chart renderer, and automated critic:
+
+- **Ogilvy Visual Hierarchy** — Visual first, sentence-case headlines without periods, tight display tracking, wide-tracked kickers, and a strict ≤ 35-word clutter budget.
+- **Tufte Data Integrity** — 300-DPI direct-labeled lines, sorted horizontal bars, slopegraphs, small multiples, sparklines, and booktabs tables (zero legends, zero chartjunk, hard ban on pie & 3D charts; optional `editable: true` native PowerPoint charts).
+- **Closed-Loop Aesthetic QA** — Built-in Ogilvy/Tufte auditor (`0–100` score), element collision detection, safe-margin checks, and pixel-level WCAG contrast critique—no LibreOffice required.
 
 ---
 
@@ -21,34 +28,60 @@ Build clutter-free, emotionally resonant PowerPoint (`.pptx`) decks combining:
 
 ---
 
-## Project Structure
+## Installation
 
-```
-visual-storytelling-pptx/
-├── SKILL.md                              # Agent skill instructions
-├── references/
-│   ├── ogilvy-slide-guidelines.md        # Synthesized Ogilvy visual & headline rules
-│   ├── tufte-dataviz-guidelines.md       # Synthesized Tufte dataviz rules
-│   ├── emotional-storytelling-arc.md     # 5-act story arc & clutter guardrails
-│   └── scientific-evidence.md            # Cognitive science, neuroscience & arXiv research
-├── scripts/
-│   ├── tufte_charts.py                   # 300-DPI Tufte chart engine
-│   ├── template_extractor.py             # OOXML brand palette & font extractor for .pptx/.potx
-│   ├── build_deck.py                     # Declarative JSON -> 16:9 PPTX builder (13 archetypes + editable charts)
-│   ├── audit_deck.py                     # Automated Ogilvy + Tufte PPTX auditor (0–100 score)
-│   └── visual_critique.py                # EvoPresent-inspired slide renderer, WCAG contrast & aesthetic critic
-├── mcp_server/
-│   └── server.py                         # FastMCP/MCPServer stdio server exposing all 7 tools
-└── examples/
-    └── demo_story_spec.json              # Complete 9-slide emotional + data-driven demo deck
+```bash
+git clone https://github.com/flovv/visual-storytelling-pptx.git
+cd visual-storytelling-pptx
+
+# Using uv (recommended)
+uv venv && uv pip install -e .
+
+# Or using standard pip
+python3 -m venv .venv && .venv/bin/pip install -e .
 ```
 
 ---
 
-## Quick Start (CLI)
+## 3 Ways to Use It
+
+### 1. As an Agent Skill (Claude Code, Cursor, Antigravity)
+Point your agent's skill directory to this repository (it includes [`SKILL.md`](SKILL.md) plus bundled design references and scripts). Your agent automatically applies the 5-act emotional storytelling arc, Ogilvy headline hygiene, Tufte charts, and post-build visual critique.
+
+### 2. As an MCP Server (7 Tools)
+Add this portable entry to your MCP client config (Claude Desktop, Cursor, Antigravity, etc.):
+
+```json
+{
+  "mcpServers": {
+    "visual-storytelling-pptx": {
+      "command": "uv",
+      "args": [
+        "run",
+        "--directory",
+        "/path/to/visual-storytelling-pptx",
+        "python",
+        "mcp_server/server.py"
+      ]
+    }
+  }
+}
+```
+
+| MCP Tool | Purpose |
+|---|---|
+| `create_visual_deck` | Build a 16:9 `.pptx` from JSON (13 archetypes, 4 editorial themes, `template_path`, `editable: true` native charts) |
+| `render_tufte_chart` | Render a standalone 300-DPI Tufte chart PNG (`line`, `hbar`, `slopegraph`, `small_multiples`, `sparkline`) |
+| `audit_pptx_deck` | Score any existing `.pptx` (`0–100`) for text walls, ALL-CAPS/period headlines, and banned pie/3D charts |
+| `critique_visual_slides` | Render slide previews and score whitespace, edge-density clutter, collisions, safe margins, and WCAG contrast |
+| `extract_brand_theme` | Extract a company's color palette and font pairing from any existing `.pptx` / `.potx` template |
+| `list_slide_archetypes` | Inspect all 13 archetypes, themes, and allowed/banned chart types |
+| `get_design_guidelines` | Retrieve Ogilvy, Tufte, Emotional Storytelling, or Scientific Evidence references |
+
+### 3. Via CLI
 
 ```bash
-# Build the demo deck
+# Build the 9-slide demo deck
 .venv/bin/python scripts/build_deck.py \
   --spec examples/demo_story_spec.json \
   --output examples/demo_story.pptx
@@ -59,32 +92,35 @@ visual-storytelling-pptx/
 # Audit any .pptx deck against Ogilvy + Tufte rules
 .venv/bin/python scripts/audit_deck.py --input examples/demo_story.pptx
 
-# Render slide previews and run EvoPresent-style visual & WCAG contrast critique
+# Render slide previews and run visual + WCAG contrast critique
 .venv/bin/python scripts/visual_critique.py --input examples/demo_story.pptx
 ```
 
 ---
 
-## Using as an MCP Server
+## Project Structure
 
-Add the following entry to your MCP client configuration (Claude Desktop, Cursor, Antigravity, etc.):
-
-```json
-{
-  "mcpServers": {
-    "visual-storytelling-pptx": {
-      "command": "/home/antigravity/visual-storytelling-pptx/.venv/bin/python",
-      "args": ["/home/antigravity/visual-storytelling-pptx/mcp_server/server.py"]
-    }
-  }
-}
+```
+visual-storytelling-pptx/
+├── SKILL.md                              # Agent skill entrypoint
+├── assets/                               # Rendered README preview visuals
+├── references/
+│   ├── ogilvy-slide-guidelines.md        # Synthesized Ogilvy visual & headline rules
+│   ├── tufte-dataviz-guidelines.md       # Synthesized Tufte dataviz rules
+│   ├── emotional-storytelling-arc.md     # 5-act story arc & clutter guardrails
+│   └── scientific-evidence.md            # Cognitive science, neuroscience & arXiv research
+├── scripts/
+│   ├── tufte_charts.py                   # 300-DPI Tufte chart engine
+│   ├── template_extractor.py             # OOXML brand palette & font extractor
+│   ├── build_deck.py                     # 13-archetype PPTX builder + editable native charts
+│   ├── audit_deck.py                     # Automated Ogilvy + Tufte PPTX auditor
+│   └── visual_critique.py                # Slide renderer, WCAG contrast & aesthetic critic
+├── mcp_server/
+│   └── server.py                         # MCP server exposing all 7 tools
+└── examples/
+    └── demo_story_spec.json              # Complete 9-slide emotional + data-driven demo deck
 ```
 
-### Exposed MCP Tools
-1. `get_design_guidelines(topic)` — Returns Ogilvy, Tufte, Emotional Storytelling, or Scientific Evidence references (`all` | `ogilvy` | `tufte` | `storytelling` | `science`).
-2. `list_slide_archetypes()` — Lists the 13 visual archetypes, 4 editorial themes, and allowed/banned chart types.
-3. `render_tufte_chart(chart_type, chart_spec, output_path, theme)` — Renders a standalone 300-DPI Tufte chart PNG.
-4. `create_visual_deck(deck_spec, output_path)` — Generates a 16:9 `.pptx` (supports `template_path`, `editable: true` native charts, and automated linting).
-5. `audit_pptx_deck(pptx_path)` — Scores any `.pptx` file (0–100) for clutter, text walls, headline hygiene, and chartjunk.
-6. `critique_visual_slides(pptx_path, out_dir)` — Renders slide preview PNGs and scores whitespace, edge-density clutter, element collisions, safe margins, and WCAG text contrast.
-7. `extract_brand_theme(template_pptx_path)` — Extracts a company's color palette and font pairing from any existing `.pptx` / `.potx` template.
+## License
+
+MIT — see [LICENSE](LICENSE).
