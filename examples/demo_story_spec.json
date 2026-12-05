@@ -1,0 +1,131 @@
+{
+  "theme": "editorial_warm",
+  "slides": [
+    {
+      "type": "hero_cover",
+      "kicker": "ST. JUDE REGIONAL MEDICAL CENTER",
+      "visual_phrase": "When a doctor says go home, every extra minute feels like an hour",
+      "headline": "Cutting ER discharge waits by 62% without adding a bed",
+      "subtitle": "Annual Care Review — 2026",
+      "speaker_notes": "Pause for 3 seconds on the opening line. Every person in this room has waited in a hospital hallway wondering when they can finally take a loved one home."
+    },
+    {
+      "type": "big_stat",
+      "kicker": "THE HIDDEN BOTTLENECK",
+      "stat": "4.2 hrs",
+      "headline": "Median time a cleared patient waited just for paperwork",
+      "source": "Source: St. Jude EHR audit, 14,200 ER visits (2025)",
+      "speaker_notes": "This was not a clinical care delay. These patients were already treated, stabilized, and cleared to leave. They were trapped by our own handoffs."
+    },
+    {
+      "type": "editorial_quote",
+      "dark": true,
+      "quote": "My daughter was fine by 6 PM. We didn't reach our car until ten. Nobody knew who we were waiting on",
+      "attribution": "Elena M., parent of a pediatric ER patient",
+      "speaker_notes": "Read Elena's quote slowly. Let the silence sit. Data tells us how big the problem is; Elena tells us why it matters."
+    },
+    {
+      "type": "before_after",
+      "headline": "Moving pharmacy sign-off upstream eliminated the post-clearance wall",
+      "before_label": "BEFORE",
+      "before_headline": "Sequential handoffs after clearance",
+      "before_points": [
+        "Pharmacy notified after chart lock",
+        "Families waited with no ETA"
+      ],
+      "after_label": "AFTER",
+      "after_headline": "Parallel prep during care",
+      "after_points": [
+        "Scripts staged 45 minutes earlier",
+        "Live SMS countdown to families"
+      ],
+      "speaker_notes": "Notice we didn't buy new buildings or hire 20 new staff. We simply removed the artificial waiting wall between teams: pharmacy pre-stages scripts 45 minutes before discharge, nurses use one bedside checklist, and families get a live SMS countdown."
+    },
+    {
+      "type": "tufte_chart",
+      "chart_type": "line",
+      "kicker": "THE TURNING POINT",
+      "headline": "Median discharge wait fell from 252 to 96 minutes in six months",
+      "chart": {
+        "x": ["Jan", "Mar", "May", "Jul", "Sep", "Nov"],
+        "y_unit": "Median minutes from clearance to exit",
+        "y_zero": true,
+        "value_format": "{:.0f}m",
+        "series": [
+          {"name": "Regional peers", "values": [240, 244, 238, 246, 241, 243], "highlight": false},
+          {"name": "St. Jude ER", "values": [252, 248, 210, 142, 108, 96], "highlight": true}
+        ],
+        "annotation": {
+          "x_index": 2,
+          "y_value": 210,
+          "text": "Upstream sign-off launched",
+          "dx": 0.45,
+          "dy": 28
+        }
+      },
+      "source": "Source: St. Jude EHR & State Benchmark Registry (2025–2026)",
+      "speaker_notes": "While regional peers stayed flat around 4 hours, our curve bent immediately in May and kept dropping as nurses refined the checklist."
+    },
+    {
+      "type": "small_multiples",
+      "kicker": "PROOF ACROSS EVERY UNIT",
+      "headline": "Every unit improved, led by a 68% drop in Pediatrics",
+      "chart": {
+        "x": ["Q1", "Q2", "Q3", "Q4"],
+        "y_zero": true,
+        "value_format": "{:.0f}m",
+        "cols": 3,
+        "panels": [
+          {"title": "Pediatrics", "values": [260, 195, 112, 82], "highlight": true},
+          {"title": "Orthopedics", "values": [245, 205, 138, 104], "highlight": false},
+          {"title": "Cardiac Obs", "values": [270, 230, 165, 128], "highlight": false},
+          {"title": "General ER", "values": [240, 198, 126, 98], "highlight": false},
+          {"title": "Trauma", "values": [255, 218, 152, 116], "highlight": false},
+          {"title": "Fast Track", "values": [185, 142, 88, 64], "highlight": false}
+        ]
+      },
+      "source": "Source: St. Jude Unit Discharge Logs (shared scale)",
+      "speaker_notes": "Small multiples prove this wasn't a fluke in one department. Every single unit moved downward on the exact same vertical scale."
+    },
+    {
+      "type": "tufte_chart",
+      "chart_type": "slopegraph",
+      "kicker": "WHO BENEFITED MOST",
+      "headline": "Evening shift families saw the sharpest drop in delays",
+      "chart": {
+        "left_label": "Before (2025)",
+        "right_label": "After (2026)",
+        "value_format": "{:.0f}m",
+        "items": [
+          {"label": "Evening shift", "start": 286, "end": 94, "highlight": true},
+          {"label": "Weekend days", "start": 258, "end": 106, "highlight": false},
+          {"label": "Overnight", "start": 232, "end": 112, "highlight": false},
+          {"label": "Weekday AM", "start": 198, "end": 88, "highlight": false}
+        ]
+      },
+      "source": "Source: Shift-stratified EHR logs (n = 28,400)",
+      "speaker_notes": "Evening shifts used to be our worst bottleneck because pharmacy staffing thinned out at 7 PM. Pre-staging solved that gap."
+    },
+    {
+      "type": "sparkline_metrics",
+      "kicker": "THE RIPPLE EFFECT",
+      "headline": "Faster exits unlocked capacity, calm staff, and happier families",
+      "metrics": [
+        {"label": "Patient NPS", "value": "74", "values": [38, 41, 45, 56, 67, 74], "delta": "+36", "highlight": true},
+        {"label": "Left unseen", "value": "1.8%", "values": [6.4, 6.1, 5.0, 3.3, 2.2, 1.8], "delta": "-72%", "highlight": false},
+        {"label": "Nurse OT hrs/wk", "value": "112", "values": [240, 235, 204, 160, 128, 112], "delta": "-53%", "highlight": false},
+        {"label": "Bed capacity", "value": "+14%", "values": [100, 101, 105, 109, 112, 114], "delta": "+14 eq.", "highlight": false}
+      ],
+      "source": "Source: St. Jude Operations Dashboard (2026)",
+      "speaker_notes": "When you give patients back 2.5 hours, you also give nurses their shifts back and open 14 beds worth of capacity without pouring concrete."
+    },
+    {
+      "type": "closing_cta",
+      "dark": true,
+      "headline": "Bring this to all four sister hospitals by Q3",
+      "cta": "Approve the 90-day rollout playbook this Friday",
+      "caption": "22,000 families a year deserve to go home on time",
+      "speaker_notes": "Close with conviction and pause. Ask for the decision directly."
+    }
+  ]
+}
