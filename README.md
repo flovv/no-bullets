@@ -37,6 +37,14 @@ Skip generic corporate templates ("QBR", "Pitch Deck"). Start from **5 TED-style
 
 ## Try It in 30 Seconds
 
+**Install as an Agent Skill (Claude Code, Cursor, Codex, Antigravity via [skills.sh](https://skills.sh)):**
+
+```bash
+npx skills add flovv/no-bullets
+```
+
+**Or run locally via CLI / MCP Server:**
+
 ```bash
 git clone https://github.com/flovv/no-bullets.git
 cd no-bullets && uv venv && uv pip install -e .
@@ -44,8 +52,6 @@ cd no-bullets && uv venv && uv pip install -e .
 .venv/bin/python scripts/build_deck.py --spec templates/ted_paradigm_shift.json --output deck.pptx
 .venv/bin/python scripts/visual_critique.py --input deck.pptx
 ```
-
-Works out of the box as a **CLI**, an **Agent Skill** ([`SKILL.md`](SKILL.md)), or an **MCP Server** (9 tools — Claude Desktop, Cursor, Antigravity).
 
 ---
 

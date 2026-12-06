@@ -17,9 +17,15 @@ python3 -m venv .venv && .venv/bin/pip install -e .
 
 ---
 
-## 2. Using as an Agent Skill (Claude Code, Cursor, Antigravity)
+## 2. Using as an Agent Skill (Claude Code, Cursor, Codex, Antigravity)
 
-Point your agent's skill directory to this repository. [`SKILL.md`](../SKILL.md) automatically equips your agent with:
+Install in one command via [skills.sh](https://skills.sh):
+
+```bash
+npx skills add flovv/no-bullets
+```
+
+Or point your agent's skill directory directly to this repository. [`SKILL.md`](../SKILL.md) automatically equips your agent with:
 - The 5 TED-style rhetorical blueprints in [`templates/`](../templates/)
 - Ogilvy, Tufte, storytelling, and cognitive-science references in [`references/`](../references/)
 - The deck builder, SVG engine, brand theme extractor, and visual/WCAG contrast critic in [`scripts/`](../scripts/)

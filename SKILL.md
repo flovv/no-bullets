@@ -1,6 +1,6 @@
 ---
-name: visual-storytelling-pptx
-description: Build visually compelling, clutter-free PowerPoint (.pptx) presentations rooted in David Ogilvy's visual hierarchy, Edward Tufte's data visualization integrity, and emotional storytelling. Use when creating keynote decks, pitches, executive narratives, or data-driven presentations—or auditing existing PPTX decks for text clutter and chartjunk.
+name: no-bullets
+description: Build TED-style, clutter-free PowerPoint (.pptx) presentations rooted in David Ogilvy's visual hierarchy, Edward Tufte's 9 zero-chartjunk chart types, native OOXML SVG diagrams, and automated visual/WCAG contrast critique. Use when creating keynote decks, research talks, or data-driven presentations—or auditing existing PPTX decks for text walls and chartjunk.
 ---
 
 # Visual Storytelling PPTX Skill (Ogilvy + Tufte Engine)
