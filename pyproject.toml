@@ -1,7 +1,7 @@
 [project]
-name = "visual-storytelling-pptx"
+name = "no-bullets"
 version = "0.2.0"
-description = "Agent Skill & MCP Server for clutter-free, emotionally resonant PowerPoint (.pptx) decks built on David Ogilvy's visual hierarchy, Edward Tufte's data visualization integrity, and EvoPresent-style aesthetic critique."
+description = "TED-style, clutter-free PowerPoint (.pptx) Agent Skill & MCP Server enforcing Tufte charts, Ogilvy layouts, native SVG vectors, and automated visual QA."
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [

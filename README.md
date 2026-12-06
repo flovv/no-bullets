@@ -1,10 +1,10 @@
-# Visual Storytelling PPTX
+# no-bullets
 
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg)](https://www.python.org/downloads/)
 [![MCP Compatible](https://img.shields.io/badge/MCP-9%20tools-1B6B50.svg)](https://modelcontextprotocol.io/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-C84B31.svg)](LICENSE)
 
-![Visual Storytelling PPTX — Tufte Small Multiples, Dumbbell Gap Chart, Waterfall Bridge, and Native SVG Architecture Diagram](assets/hero_banner.png)
+![no-bullets — Tufte Small Multiples, Dumbbell Gap Chart, Waterfall Bridge, and Native SVG Architecture Diagram](assets/hero_banner.png)
 
 *Four slides generated directly from declarative JSON—zero manual PowerPoint formatting, 24 avg words/slide, 0 element collisions, 98.5/100 automated aesthetic score.*
 
@@ -29,8 +29,8 @@ Instead of generic corporate templates ("QBR", "Pitch Deck"), start from **5 TED
 ## Try It in 30 Seconds
 
 ```bash
-git clone https://github.com/flovv/visual-storytelling-pptx.git
-cd visual-storytelling-pptx
+git clone https://github.com/flovv/no-bullets.git
+cd no-bullets
 uv venv && uv pip install -e .
 
 # Build a TED-style deck and run visual + WCAG contrast critique
@@ -50,12 +50,12 @@ uv venv && uv pip install -e .
 ```json
 {
   "mcpServers": {
-    "visual-storytelling-pptx": {
+    "no-bullets": {
       "command": "uv",
       "args": [
         "run",
         "--directory",
-        "/path/to/visual-storytelling-pptx",
+        "/path/to/no-bullets",
         "python",
         "mcp_server/server.py"
       ]
@@ -101,7 +101,7 @@ uv venv && uv pip install -e .
 ## Project Structure
 
 ```
-visual-storytelling-pptx/
+no-bullets/
 ├── SKILL.md                              # Agent skill entrypoint
 ├── assets/                               # Rendered README preview visuals
 ├── templates/                            # 5 TED-style rhetorical blueprints (JSON)
