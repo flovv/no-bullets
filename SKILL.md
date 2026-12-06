@@ -44,12 +44,18 @@ Before designing a deck, consult the bundled references when needed:
 
 ## Workflow: Building a Visual Deck
 
-### Step 1: Storyboard the Emotional Arc
-Draft the 5-act sequence using the 14 supported archetypes (`hero_cover`, `emotional_moment`, `big_stat`, `before_after`, `editorial_quote`, `tufte_chart` [with optional `editable: true` for native PowerPoint charts], `small_multiples`, `sparkline_metrics`, `split_story` [accepts photo or inline/file SVG], `process_flow`, `timeline`, `tufte_table`, `visual_diagram` [theme-aware conceptual SVG + native `asvg:svgBlip`], `closing_cta`). Verify:
-- No two consecutive slides share the same `type`.
-- Every slide has a single, unmistakable emotional or analytical job.
-- Detailed speaker narration is placed in `speaker_notes`, not on the slide.
-- For small non-chart conceptual visuals (architecture diagrams, flywheels, funnels, icons), author clean SVGs using `{{accent}}`, `{{ink}}`, `{{muted}}`, `{{surface}}`, and `{{bg}}` tokens—`build_deck.py` embeds both a 300-DPI PNG fallback and native PowerPoint `asvg:svgBlip` vector.
+### Step 1: Choose a TED-Style Rhetorical Arc (Use Stories Only When They Fit)
+Pick a starting blueprint from `templates/` (or call `get_story_template`) based on the talk's rhetorical tension—never force a personal story when a paradox or shattered myth is sharper:
+- `ted_sparkline.json` — *What Is vs. What Could Be* (Nancy Duarte keynote oscillation)
+- `ted_paradigm_shift.json` — *The Myth vs. The Truth* (shatter conventional wisdom with evidence; no story needed)
+- `ted_mystery_reveal.json` — *The Detective Arc* (Hans Rosling-style curiosity & layered Tufte proof; no story needed)
+- `ted_human_lens.json` — *1 Person → The System → 1 Person* (when 1 real protagonist illuminates a system)
+- `ted_manifesto.json` — *Pure Cinema (`< 10 words/slide`)* (including 0-word full-bleed photo pause slides)
+
+Supported archetypes (14): `hero_cover`, `emotional_moment`, `big_stat`, `before_after`, `editorial_quote`, `tufte_chart` (9 chart types + optional `editable: true` native charts), `small_multiples`, `sparkline_metrics`, `split_story` (photo or SVG), `process_flow`, `timeline`, `tufte_table`, `visual_diagram` (theme-aware SVG + native `asvg:svgBlip`), `closing_cta`. Verify:
+- No two consecutive slides share the same `type` (except intentional visual pauses).
+- Detailed speaker narration lives in `speaker_notes`, not on the slide.
+- For small non-chart conceptual visuals, author clean SVGs using `{{accent}}`, `{{ink}}`, `{{muted}}`, `{{surface}}`, and `{{bg}}` tokens.
 - To match an existing company brand, set `"template_path": "path/to/brand.pptx"` in the JSON spec (or run `scripts/template_extractor.py`).
 
 ### Step 2: Generate or Stage Hero Imagery (When Applicable)

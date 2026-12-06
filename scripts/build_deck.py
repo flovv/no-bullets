@@ -410,47 +410,54 @@ def _render_hero_cover(prs, s: dict[str, Any], theme: dict[str, str], tmp_dir: s
 def _render_emotional_moment(prs, s: dict[str, Any], theme: dict[str, str], tmp_dir: str) -> None:
     slide = prs.slides.add_slide(prs.slide_layouts[6])
     img_path = s.get("image")
+    headline = (s.get("headline") or "").strip()
+    caption = (s.get("caption") or "").strip()
+    has_text = bool(headline or caption)
 
     if img_path and os.path.exists(img_path):
-        cropped = _prepare_cropped_image(img_path, 13.333, 7.5, tmp_dir, add_bottom_scrim=True, scrim_alpha=205)
+        cropped = _prepare_cropped_image(img_path, 13.333, 7.5, tmp_dir, add_bottom_scrim=has_text, scrim_alpha=205)
         slide.shapes.add_picture(cropped, Inches(0), Inches(0), width=SLIDE_W, height=SLIDE_H)
-        _add_accent_bar(slide, Inches(0.95), Inches(5.08), Inches(0.85), theme["accent"])
-        _add_text(
-            slide,
-            Inches(0.95),
-            Inches(5.32),
-            Inches(10.4),
-            Inches(1.35),
-            s.get("headline", ""),
-            theme["font_display"],
-            36,
-            theme["ink_light"],
-            bold=True,
-            line_spacing=1.1,
-            letter_spacing_pt=-0.3,
-        )
-        if s.get("caption"):
-            _add_text(slide, Inches(0.95), Inches(6.68), Inches(10.2), Inches(0.42), s["caption"], theme["font_body"], 14, theme["muted_light"])
+        if has_text:
+            _add_accent_bar(slide, Inches(0.95), Inches(5.08), Inches(0.85), theme["accent"])
+        if headline:
+            _add_text(
+                slide,
+                Inches(0.95),
+                Inches(5.32),
+                Inches(10.4),
+                Inches(1.35),
+                headline,
+                theme["font_display"],
+                36,
+                theme["ink_light"],
+                bold=True,
+                line_spacing=1.1,
+                letter_spacing_pt=-0.3,
+            )
+        if caption:
+            _add_text(slide, Inches(0.95), Inches(6.68), Inches(10.2), Inches(0.42), caption, theme["font_body"], 14, theme["muted_light"])
     else:
         _set_bg(slide, theme["bg_dark"])
-        _add_accent_bar(slide, Inches(1.2), Inches(2.5), Inches(1.0), theme["accent"])
-        _add_text(
-            slide,
-            Inches(1.2),
-            Inches(2.8),
-            Inches(10.4),
-            Inches(2.3),
-            s.get("headline", ""),
-            theme["font_display"],
-            42,
-            theme["ink_light"],
-            bold=True,
-            line_spacing=1.12,
-            letter_spacing_pt=-0.35,
-            accent_hex=theme.get("kicker_on_dark", theme["accent"]),
-        )
-        if s.get("caption"):
-            _add_text(slide, Inches(1.2), Inches(5.35), Inches(9.8), Inches(0.65), s["caption"], theme["font_body"], 17, theme["muted_light"])
+        if has_text:
+            _add_accent_bar(slide, Inches(1.2), Inches(2.5), Inches(1.0), theme["accent"])
+        if headline:
+            _add_text(
+                slide,
+                Inches(1.2),
+                Inches(2.8),
+                Inches(10.4),
+                Inches(2.3),
+                headline,
+                theme["font_display"],
+                42,
+                theme["ink_light"],
+                bold=True,
+                line_spacing=1.12,
+                letter_spacing_pt=-0.35,
+                accent_hex=theme.get("kicker_on_dark", theme["accent"]),
+            )
+        if caption:
+            _add_text(slide, Inches(1.2), Inches(5.35), Inches(9.8), Inches(0.65), caption, theme["font_body"], 17, theme["muted_light"])
 
     _add_notes(slide, s.get("speaker_notes"))
 

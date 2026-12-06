@@ -1,0 +1,62 @@
+{
+  "_meta": {
+    "name": "ted_human_lens",
+    "style": "TED Keynote — 1 Person -> The System -> 1 Person",
+    "use_story": "Yes — use when one real human protagonist illuminates a massive systemic issue",
+    "when_to_use": "Mission-driven keynotes, healthcare/social impact, or customer-centric transformations where empathy unlocks action.",
+    "target_words_per_slide": "5–22 words"
+  },
+  "theme": "editorial_warm",
+  "slides": [
+    {
+      "type": "hero_cover",
+      "kicker": "A HUMAN STORY",
+      "visual_phrase": "[Introduce 1 specific person in 1 concrete moment]",
+      "headline": "[The single idea this human moment reveals]",
+      "subtitle": "[Speaker Name — Event]",
+      "speaker_notes": "ZOOM IN: Start with a real name, place, and sensory detail. Don't mention statistics yet."
+    },
+    {
+      "type": "editorial_quote",
+      "dark": true,
+      "quote": "[Verbatim 1–2 sentence quote in the protagonist's own voice]",
+      "attribution": "[Name, role/context — Date]",
+      "speaker_notes": "EMPATHY PEAK: Read the quote slowly and let it breathe. Oxytocin and attention peak here."
+    },
+    {
+      "type": "big_stat",
+      "kicker": "ZOOMING OUT",
+      "stat": "22,000",
+      "headline": "[Protagonist] wasn't an exception—this happens to **22,000** people every year",
+      "source": "Source: [System-wide dataset]",
+      "speaker_notes": "ZOOM OUT: Bridge from one human story to the scale of the system."
+    },
+    {
+      "type": "tufte_chart",
+      "chart_type": "dumbbell",
+      "kicker": "SYSTEMIC PROOF",
+      "headline": "Fixing the root friction transformed outcomes across **every** group",
+      "chart": {
+        "start_label": "Before",
+        "end_label": "After",
+        "value_format": "{:.0f}%",
+        "sort": true,
+        "items": [
+          {"label": "Group C", "start": 42, "end": 74, "delta": "+32%"},
+          {"label": "Group B", "start": 38, "end": 79, "delta": "+41%"},
+          {"label": "Group A", "start": 31, "end": 86, "delta": "+55%", "highlight": true}
+        ]
+      },
+      "source": "Source: [Outcome study]",
+      "speaker_notes": "CREDIBILITY: Prove the human transformation scales rigorously."
+    },
+    {
+      "type": "closing_cta",
+      "dark": true,
+      "headline": "[Return to the protagonist's story—how their world looks today]",
+      "cta": "[One clear invitation to scale this impact]",
+      "caption": "[Short emotional echo]",
+      "speaker_notes": "ZOOM BACK IN: Close the loop on the person you introduced on Slide 1. Leave the room moved and clear on what to do next."
+    }
+  ]
+}

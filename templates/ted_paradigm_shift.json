@@ -1,0 +1,78 @@
+{
+  "_meta": {
+    "name": "ted_paradigm_shift",
+    "style": "TED Keynote — The Myth vs. The Truth (No Forced Story)",
+    "use_story": "No — lead directly with a widely held belief and shatter it with clean evidence",
+    "when_to_use": "Challenging conventional wisdom, reframing strategy, or debunking an industry assumption with undeniable data.",
+    "target_words_per_slide": "5–20 words"
+  },
+  "theme": "nordic_slate",
+  "slides": [
+    {
+      "type": "emotional_moment",
+      "headline": "Everyone agrees: [state the conventional wisdom everyone nods along with]",
+      "caption": "We built our entire playbook around this assumption",
+      "speaker_notes": "ACT 1 (THE MYTH): State the common belief fairly and respectfully so the audience agrees with you—before you flip it."
+    },
+    {
+      "type": "big_stat",
+      "dark": false,
+      "kicker": "THE CONTRADICTION",
+      "stat": "0.08",
+      "headline": "[The surprising number that breaks the conventional wisdom]",
+      "source": "Source: [Empirical study or benchmark, Year]",
+      "speaker_notes": "ACT 2 (THE SHATTER): Reveal the counter-intuitive fact. Let the silence do the work."
+    },
+    {
+      "type": "tufte_chart",
+      "chart_type": "scatter",
+      "kicker": "WHAT THE DATA ACTUALLY SHOWS",
+      "headline": "[The true relationship once you plot all the evidence honestly]",
+      "chart": {
+        "x_label": "[Assumed driver]",
+        "y_label": "[Actual outcome]",
+        "x_format": "{:.0f}",
+        "y_format": "{:.0f}%",
+        "x_ref": 50,
+        "x_ref_label": "Median",
+        "y_ref": 50,
+        "points": [
+          {"x": 20, "y": 42},
+          {"x": 35, "y": 54},
+          {"x": 48, "y": 46},
+          {"x": 62, "y": 51},
+          {"x": 78, "y": 44},
+          {"x": 85, "y": 49},
+          {"x": 28, "y": 84, "label": "Outlier group", "highlight": true, "dx": 3, "dy": -2}
+        ]
+      },
+      "source": "Source: [Dataset, n = ...]",
+      "speaker_notes": "ACT 3 (THE PROOF): Walk the room through why the expected correlation isn't there—and point to the true outlier."
+    },
+    {
+      "type": "tufte_chart",
+      "chart_type": "slopegraph",
+      "kicker": "THE REFRAME",
+      "headline": "When teams optimize for **[real driver]**, outcomes flip across every segment",
+      "chart": {
+        "left_label": "Old metric",
+        "right_label": "New metric",
+        "value_format": "{:.0f}%",
+        "items": [
+          {"label": "Segment A", "start": 32, "end": 78, "highlight": true},
+          {"label": "Segment B", "start": 41, "end": 69, "highlight": false},
+          {"label": "Segment C", "start": 48, "end": 64, "highlight": false}
+        ]
+      },
+      "source": "Source: [Comparative audit, Year]",
+      "speaker_notes": "ACT 4 (THE NEW LENS): Show how reframing the problem unlocks immediate gains."
+    },
+    {
+      "type": "closing_cta",
+      "dark": true,
+      "headline": "Stop measuring [old proxy]. Start building for [real truth]",
+      "cta": "[One sharp question to leave ringing in the audience's head]",
+      "speaker_notes": "ACT 5 (THE NEW FRAME): Deliver the single sentence you want them quoting in the hallway tomorrow."
+    }
+  ]
+}

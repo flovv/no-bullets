@@ -1,0 +1,84 @@
+{
+  "_meta": {
+    "name": "ted_mystery_reveal",
+    "style": "TED Keynote — The Detective Reveal (Hans Rosling Style, No Forced Story)",
+    "use_story": "No — driven by pure intellectual curiosity, a puzzling paradox, and layered data reveals",
+    "when_to_use": "Research talks, product discovery, or strategic deep-dives where peeling back layers of evidence creates genuine suspense.",
+    "target_words_per_slide": "8–22 words"
+  },
+  "theme": "forest_paper",
+  "slides": [
+    {
+      "type": "hero_cover",
+      "kicker": "AN UNEXPECTED PARADOX",
+      "visual_phrase": "[Pose the puzzling anomaly in 1 crisp sentence]",
+      "headline": "Why did [metric X] surge while [expected driver Y] collapsed",
+      "subtitle": "[Speaker Name — Event / Date]",
+      "speaker_notes": "CLUE 0 (THE HOOK): Open with pure curiosity. Don't give away the punchline on Slide 1."
+    },
+    {
+      "type": "tufte_chart",
+      "chart_type": "line",
+      "kicker": "CLUE 01",
+      "headline": "At the aggregate level, the trend looked **impossible** to explain",
+      "chart": {
+        "x": ["Q1", "Q2", "Q3", "Q4", "Q5", "Q6"],
+        "y_unit": "[Metric unit]",
+        "y_zero": true,
+        "value_format": "{:.0f}",
+        "series": [
+          {"name": "Expected baseline", "values": [50, 52, 54, 55, 57, 58], "highlight": false},
+          {"name": "Observed reality", "values": [50, 51, 64, 79, 88, 94], "highlight": true}
+        ],
+        "annotation": {"x_index": 2, "y_value": 64, "text": "Unexplained divergence", "dx": 0.25, "dy": 14}
+      },
+      "source": "Source: [Primary log / study]",
+      "speaker_notes": "CLUE 1: Show the surface anomaly. Ask the room: 'What do you think happened right here?'"
+    },
+    {
+      "type": "small_multiples",
+      "kicker": "CLUE 02",
+      "headline": "Breaking it down by cohort revealed the anomaly lived in **one** surprising pocket",
+      "chart": {
+        "x": ["Q1", "Q3", "Q6"],
+        "y_zero": true,
+        "value_format": "{:.0f}",
+        "cols": 3,
+        "panels": [
+          {"title": "Cohort A", "values": [48, 86, 118], "highlight": true},
+          {"title": "Cohort B", "values": [52, 54, 55], "highlight": false},
+          {"title": "Cohort C", "values": [50, 51, 53], "highlight": false}
+        ]
+      },
+      "source": "Source: [Cohort breakdown, shared vertical scale]",
+      "speaker_notes": "CLUE 2: Small multiples let the audience discover the culprit themselves in 2 seconds."
+    },
+    {
+      "type": "tufte_chart",
+      "chart_type": "waterfall",
+      "kicker": "THE AHA MOMENT",
+      "headline": "Decomposing the shift exposed **[root mechanism]** as the true driver",
+      "chart": {
+        "y_unit": "Contribution to total change",
+        "value_format": "{:+.0f}",
+        "total_format": "{:.0f}",
+        "steps": [
+          {"label": "Start", "value": 50, "type": "total"},
+          {"label": "Root driver", "value": 31, "type": "delta", "highlight": true},
+          {"label": "Secondary", "value": 9, "type": "delta"},
+          {"label": "Noise", "value": 4, "type": "delta"},
+          {"label": "End", "value": 94, "type": "total"}
+        ]
+      },
+      "source": "Source: [Attribution analysis]",
+      "speaker_notes": "THE REVEAL: Resolve the mystery cleanly. Everything clicks into place."
+    },
+    {
+      "type": "closing_cta",
+      "dark": true,
+      "headline": "[The single transferable principle unlocked by solving this mystery]",
+      "cta": "[What this changes for everyone in the room]",
+      "speaker_notes": "ZOOM OUT: Connect the specific discovery to a universal insight the audience can apply immediately."
+    }
+  ]
+}

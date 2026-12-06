@@ -1,0 +1,72 @@
+{
+  "_meta": {
+    "name": "ted_sparkline",
+    "style": "TED Keynote — What Is vs. What Could Be (Nancy Duarte Sparkline)",
+    "use_story": "Optional — works with a vivid shared observation or a brief human vignette",
+    "when_to_use": "Inspiring organizational, cultural, or technological change by oscillating between painful reality and an unmistakable future.",
+    "target_words_per_slide": "5–18 words"
+  },
+  "theme": "editorial_warm",
+  "slides": [
+    {
+      "type": "emotional_moment",
+      "headline": "[What everyone in this room quietly accepts as normal today]",
+      "caption": "[1 short grounding detail — or leave blank for pure stage presence]",
+      "speaker_notes": "BEAT 1 (WHAT IS): Establish common ground. Speak slowly—let the audience nod in recognition before introducing tension."
+    },
+    {
+      "type": "big_stat",
+      "kicker": "THE STATUS QUO",
+      "stat": "72%",
+      "headline": "[The single uncomfortable number that proves the status quo is broken]",
+      "source": "Source: [Authoritative dataset, Year]",
+      "speaker_notes": "BEAT 2 (TENSION): Contrast what we wish were true with what the data actually shows. Pause 2 seconds after revealing the number."
+    },
+    {
+      "type": "before_after",
+      "headline": "What happens when we **invert** the default assumption",
+      "before_label": "WHAT IS",
+      "before_stat": "4.2 hrs",
+      "before_headline": "[The old bottleneck in 4 words]",
+      "after_label": "WHAT COULD BE",
+      "after_stat": "18 min",
+      "after_headline": "[The new reality in 4 words]",
+      "speaker_notes": "BEAT 3 (FIRST GLIMPSE OF WHAT COULD BE): Show the contrast cleanly. No bullet walls—your voice carries the mechanism."
+    },
+    {
+      "type": "tufte_chart",
+      "chart_type": "line",
+      "kicker": "THE INFLECTION POINT",
+      "headline": "[Concrete proof that the new approach bends the curve]",
+      "chart": {
+        "x": ["Y1", "Y2", "Y3", "Y4", "Y5"],
+        "y_unit": "[Unit of measure]",
+        "y_zero": true,
+        "value_format": "{:.0f}",
+        "series": [
+          {"name": "Industry default", "values": [100, 102, 101, 104, 103], "highlight": false},
+          {"name": "New approach", "values": [100, 96, 74, 48, 31], "highlight": true}
+        ],
+        "annotation": {"x_index": 2, "y_value": 74, "text": "[The turning point]", "dx": 0.3, "dy": 16}
+      },
+      "source": "Source: [Dataset & timeframe]",
+      "speaker_notes": "BEAT 4 (EVIDENCE): Point directly to the inflection point. Explain what changed in plain language."
+    },
+    {
+      "type": "visual_diagram",
+      "kicker": "THE MECHANISM",
+      "headline": "Why this shift **compounds** instead of plateauing",
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 300' width='900' height='300'><rect x='40' y='90' width='220' height='110' rx='14' fill='{{surface}}' stroke='{{grid}}' stroke-width='2'/><text x='150' y='152' text-anchor='middle' font-family='Liberation Serif, Georgia' font-size='22' font-weight='bold' fill='{{ink}}'>Old Constraint</text><line x1='272' y1='145' x2='328' y2='145' stroke='{{muted}}' stroke-width='2'/><rect x='340' y='78' width='220' height='134' rx='16' fill='{{accent}}'/><text x='450' y='152' text-anchor='middle' font-family='Liberation Serif, Georgia' font-size='24' font-weight='bold' fill='{{ink_light}}'>Key Shift</text><line x1='572' y1='145' x2='628' y2='145' stroke='{{muted}}' stroke-width='2'/><rect x='640' y='90' width='220' height='110' rx='14' fill='{{bg_dark}}'/><text x='750' y='152' text-anchor='middle' font-family='Liberation Serif, Georgia' font-size='22' font-weight='bold' fill='{{ink_light}}'>New Bliss</text></svg>",
+      "caption": "[One-line explanation of the structural shift]",
+      "speaker_notes": "BEAT 5 (THE BRIDGE): Walk the audience across the 3 steps from constraint to transformation."
+    },
+    {
+      "type": "closing_cta",
+      "dark": true,
+      "headline": "[Imagine a world where this new reality is the default]",
+      "cta": "[One concrete action the audience can take tomorrow]",
+      "caption": "[Optional memorable 5-word echo]",
+      "speaker_notes": "BEAT 6 (NEW BLISS): Slow down. Paint the emotional picture of the future, deliver the final line, and hold silence."
+    }
+  ]
+}

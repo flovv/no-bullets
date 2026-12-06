@@ -175,5 +175,42 @@ def render_svg_visual(
     return json.dumps({"png_path": str(Path(png_path).resolve()), "theme": theme}, indent=2)
 
 
+@mcp.tool()
+def get_story_template(name: str = "list") -> str:
+    """List or fetch TED-style rhetorical presentation blueprints (not generic corporate decks).
+
+    Use stories only when they serve the idea: some blueprints lead with a paradox or
+    shattered myth, while others zoom in on a human protagonist.
+
+    Args:
+        name: 'list' to see all blueprints + when to use each, or one of:
+              'ted_sparkline', 'ted_paradigm_shift', 'ted_mystery_reveal',
+              'ted_human_lens', 'ted_manifesto'.
+    """
+    templates_dir = ROOT_DIR / "templates"
+    available = sorted(templates_dir.glob("*.json")) if templates_dir.exists() else []
+
+    key = name.strip().lower().removesuffix(".json")
+    if key in ("", "list", "all"):
+        catalog = []
+        for p in available:
+            data = json.loads(p.read_text(encoding="utf-8"))
+            meta = data.get("_meta", {})
+            catalog.append({
+                "name": p.stem,
+                "style": meta.get("style", p.stem),
+                "use_story": meta.get("use_story", ""),
+                "when_to_use": meta.get("when_to_use", ""),
+                "slide_count": len(data.get("slides", [])),
+            })
+        return json.dumps({"templates": catalog}, indent=2)
+
+    target = templates_dir / f"{key}.json"
+    if not target.exists():
+        names = [p.stem for p in available]
+        return f"Unknown template '{name}'. Available TED blueprints: {names}"
+    return target.read_text(encoding="utf-8")
+
+
 if __name__ == "__main__":
     mcp.run()

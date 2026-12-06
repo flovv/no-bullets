@@ -1,0 +1,43 @@
+{
+  "_meta": {
+    "name": "ted_manifesto",
+    "style": "TED Keynote — Pure Cinema (< 10 words/slide)",
+    "use_story": "Optional — the speaker IS the presentation; slides act as pure visual punctuation and dramatic pauses",
+    "when_to_use": "High-stakes live keynotes where you want maximum stage presence, zero audience reading distraction, and unforgettable visual anchors.",
+    "target_words_per_slide": "0–10 words"
+  },
+  "theme": "midnight_cinema",
+  "slides": [
+    {
+      "type": "emotional_moment",
+      "headline": "[One unforgettable 5-word provocation]",
+      "speaker_notes": "SLIDE 1: Walk onto stage, make eye contact, deliver the opening thought. Slide stays minimal behind you."
+    },
+    {
+      "type": "emotional_moment",
+      "headline": "",
+      "speaker_notes": "SLIDE 2 (SILENT PHOTO PAUSE): Set 'image' to a full-bleed evocative photograph with ZERO text on screen. Let the audience feel the image while you speak."
+    },
+    {
+      "type": "big_stat",
+      "dark": true,
+      "stat": "10×",
+      "headline": "[Six words explaining why this single number changes everything]",
+      "speaker_notes": "SLIDE 3: One giant number. No footnotes, no caveats—put detail in your spoken delivery."
+    },
+    {
+      "type": "visual_diagram",
+      "dark": true,
+      "headline": "[One simple mental model in 4 words]",
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 320' width='800' height='320'><circle cx='280' cy='160' r='115' fill='none' stroke='{{muted_light}}' stroke-width='3'/><circle cx='520' cy='160' r='115' fill='none' stroke='{{accent}}' stroke-width='4'/><text x='235' y='166' text-anchor='middle' font-family='Liberation Serif, Georgia' font-size='22' fill='{{ink_light}}'>Old World</text><text x='565' y='166' text-anchor='middle' font-family='Liberation Serif, Georgia' font-size='22' font-weight='bold' fill='{{accent}}'>New World</text><text x='400' y='166' text-anchor='middle' font-family='Liberation Sans, Helvetica' font-size='16' font-weight='bold' fill='{{ink_light}}'>Now</text></svg>",
+      "speaker_notes": "SLIDE 4: Give the audience one sticky visual metaphor they can sketch on a napkin afterward."
+    },
+    {
+      "type": "closing_cta",
+      "dark": true,
+      "headline": "[One timeless 6-word closing line]",
+      "cta": "[Optional 3-word call to action]",
+      "speaker_notes": "SLIDE 5: Deliver the closing line, step back, and let the applause land."
+    }
+  ]
+}
